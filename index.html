@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Силовая на 10 минут</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#F1F4F2;--surface:#fff;--ink:#16211C;--mute:#5B6A63;--line:#D9E0DC;--accent:#2447E8;--on-accent:#fff;--ok:#16895A;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121A22;--surface:#1B2631;--ink:#E8EEF3;--mute:#9AAAB6;--line:#2C3A47;--accent:#8CA2FF;--on-accent:#0E1420;--ok:#4CC38A}}
+:root[data-theme="dark"]{--bg:#121A22;--surface:#1B2631;--ink:#E8EEF3;--mute:#9AAAB6;--line:#2C3A47;--accent:#8CA2FF;--on-accent:#0E1420;--ok:#4CC38A}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.45 Onest,system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:520px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:26px;line-height:1.15;font-weight:800;margin:8px 0 6px;letter-spacing:-.01em}
+.sub{color:var(--mute);margin:0 0 20px;font-size:15px;max-width:40ch}
+.hero{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:16px}
+.big{font-weight:800;font-size:84px;line-height:.85;letter-spacing:-.04em}
+.big .of{color:var(--mute);font-size:40px;letter-spacing:0}
+.lbl{color:var(--mute);font-size:14px;margin-top:6px}
+.week{display:flex;gap:6px}
+.day{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;color:var(--mute)}
+.dot{width:20px;height:20px;border-radius:50%;border:2px solid var(--line)}
+.day.on .dot{background:var(--ok);border-color:var(--ok)}
+.day.today .dot{border-color:var(--accent)}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.card{display:flex;gap:8px;align-items:stretch;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.card.done{border-color:var(--ok)}
+.tog{flex:1;display:flex;gap:14px;align-items:flex-start;text-align:left;background:none;border:0;color:inherit;font:inherit;padding:14px;cursor:pointer;min-height:64px}
+.chk{flex:none;width:28px;height:28px;border-radius:8px;border:2px solid var(--line);display:grid;place-items:center;margin-top:2px;color:transparent;font-weight:800}
+.done .chk{background:var(--ok);border-color:var(--ok);color:#fff}
+.nm{font-weight:600;font-size:18px}
+.rp{color:var(--accent);font-weight:600}
+.cue{display:block;color:var(--mute);font-size:14px;margin-top:2px}
+.tmr{flex:none;margin:10px 10px 10px 0;padding:0 14px;border-radius:10px;border:0;background:var(--accent);color:var(--on-accent);font:600 16px Onest,system-ui,sans-serif;cursor:pointer;min-width:84px}
+.tog>span:last-child{flex:1;min-width:0}
+.pics{display:flex;gap:8px;margin-top:10px}
+.pic{flex:1;display:block;background:var(--bg);border-radius:10px;padding:4px 2px 6px;text-align:center}
+.pic svg{width:100%;height:auto;display:block}
+.cap{display:block;font-size:12px;color:var(--mute)}
+.fl{stroke:var(--line);stroke-width:2}
+.sl{stroke:var(--ink);stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.sl.s{opacity:.35}
+.sl.bad{stroke:#D04A3A}
+.hd{fill:var(--ink)}
+.db{stroke:var(--accent);stroke-width:5;stroke-linecap:round}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#msg{min-height:24px;margin:14px 0 0;font-weight:600;color:var(--ok)}
+.reset{margin-top:6px;background:none;border:1px solid var(--line);color:var(--mute);border-radius:10px;padding:10px 14px;font:inherit;font-size:15px;cursor:pointer}
+details{border-top:1px solid var(--line);margin-top:22px;padding-top:4px}
+summary{cursor:pointer;font-weight:600;padding:12px 0;list-style:none}
+summary::after{content:"+";float:right;color:var(--mute)}
+details[open] summary::after{content:"–"}
+details p,details li{color:var(--mute);font-size:15px;margin:0 0 10px}
+details ul{display:block;padding-left:18px;list-style:disc}
+</style>
+</head>
+<body>
+<main>
+<h1>Силовая на 10 минут</h1>
+<p class="sub">Пять упражнений, три круга, между кругами минута отдыха. Делай 3–4 раза в неделю.</p>
+<section class="hero">
+<div><div class="big"><span id="round">1</span><span class="of">/3</span></div><div class="lbl">круг</div></div>
+<div class="week" id="week" aria-label="Тренировки за неделю"></div>
+</section>
+<ul id="list"></ul>
+<p id="msg" role="status"></p>
+<button class="reset" id="reset">Начать заново</button>
+
+<details open>
+<summary>Как расти</summary>
+<p>Главное правило: когда все три круга даются легко, добавь 1–2 повтора. Когда 10 кг станут лёгкими, опускайся медленнее (3 секунды) или делай паузу внизу. Без постепенного усложнения тело не меняется.</p>
+</details>
+<details>
+<summary>Что ещё влияет на результат</summary>
+<ul>
+<li>Белок в каждом приёме пищи, примерно 1,6–2 г на кг веса в день.</li>
+<li>8–10 тысяч шагов: это убирает жир без изнурительного кардио.</li>
+<li>Сон 7–8 часов: во сне мышцы восстанавливаются.</li>
+<li>Без жёсткой диеты: лёгкий дефицит калорий или поддержание, пока растёт сила.</li>
+<li>Каждый час вставай на 1–2 минуты.</li>
+</ul>
+</details>
+<details>
+<summary>Когда остановиться</summary>
+<p>Острая боль в спине, онемение или боль, отдающая в ногу или руку: прекращай и покажись врачу. Мышечная усталость нормальна, боль в суставах и позвоночнике нет.</p>
+</details>
+</main>
+<script>
+var EX=[
+{n:"Жим гантели над головой",r:"8–10 на руку",c:"Стоя, корпус напряжён, поясницу не прогибай."},
+{n:"Отжимания",r:"8–12",c:"С колен или от стола. Корпус прямой, локти под 45°."},
+{n:"Тяга гантели одной рукой",r:"10–12 на руку",c:"Свободная рука на стуле, спина прямая, гантель к поясу."},
+{n:"Птица-собака",r:"6 на сторону",c:"Рука и противоположная нога, пауза 3 секунды."},
+{n:"Планка",r:"30 сек",c:"Живот напряжён, поясница не провисает.",t:30}
+];
+var PIC=[
+[['Старт','Вверх'],[['66,66 60,66 60,54 60,44 60,28|60,28 66,36 64,26',[60,21],[64,26]],['66,66 60,66 60,54 60,44 60,28|60,28 64,18 63,8',[60,21],[63,8]]]],
+[['Вверху','Внизу'],[['12,64 50,55 88,46|88,46 88,55 88,64',[97,43]],['12,64 50,61 88,56|88,56 78,63 88,64',[97,54]]]],
+[['Внизу','Тянем'],[['52,66 46,66 44,54 36,42 74,36|74,36 74,47 74,57|~74,36 80,50 80,58',[83,35],[74,57]],['52,66 46,66 44,54 36,42 74,36|74,36 62,32 63,43|~74,36 80,50 80,58',[83,35],[63,43]]]],
+[['Старт','Вытягиваем'],[['78,44 38,44|38,44 38,63 22,64|78,44 78,64',[87,46]],['78,44 38,44|78,44 92,40 106,38|38,44 24,44 10,44|~78,44 78,64|~38,44 38,63 22,64',[87,46]]]],
+[['Верно','Так не надо'],[['12,64 50,56 88,48|88,48 88,64 100,64',[97,45]],['!12,64 50,62 88,48|88,48 88,64 100,64',[97,45]]]]
+];
+function fig(p){var s=`<svg viewBox='0 0 120 72' aria-hidden='true'><line class='fl' x1='4' y1='66' x2='116' y2='66'/>`;
+p[0].split('|').forEach(function(l){var c='sl';if(l[0]==='~'){c+=' s';l=l.slice(1)}else if(l[0]==='!'){c+=' bad';l=l.slice(1)}s+=`<polyline class='${c}' points='${l}'/>`});
+s+=`<circle class='hd' cx='${p[1][0]}' cy='${p[1][1]}' r='4.5'/>`;
+if(p[2])s+=`<line class='db' x1='${p[2][0]-5}' y1='${p[2][1]}' x2='${p[2][0]+5}' y2='${p[2][1]}'/>`;
+return s+'</svg>'}
+function pics(i){var q=PIC[i];return `<span class='pics'><span class='pic'>${fig(q[1][0])}<span class='cap'>${q[0][0]}</span></span><span class='pic'>${fig(q[1][1])}<span class='cap'>${q[0][1]}</span></span></span>`}
+var KEY="trenirovka-v1",S={day:"",round:1,done:[0,0,0,0,0],log:{}};
+function today(){var d=new Date();return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
+function load(){try{var v=JSON.parse(localStorage.getItem(KEY));if(v&&typeof v==="object")S=v}catch(e){}
+if(S.day!==today()){S.day=today();S.round=1;S.done=[0,0,0,0,0]}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+var tm=null;
+function render(){
+var L=document.getElementById("list");L.innerHTML="";
+EX.forEach(function(e,i){
+var li=document.createElement("li");li.className="card"+(S.done[i]?" done":"");
+var b=document.createElement("button");b.className="tog";b.setAttribute("aria-pressed",S.done[i]?"true":"false");
+b.innerHTML='<span class="chk">✓</span><span><span class="nm">'+e.n+'</span> <span class="rp">'+e.r+'</span><span class="cue">'+e.c+'</span>'+pics(i)+'</span>';
+b.onclick=function(){toggle(i)};li.appendChild(b);
+if(e.t){var t=document.createElement("button");t.className="tmr";t.id="tmr";t.textContent="▶ "+e.t+" с";t.onclick=function(ev){ev.stopPropagation();timer(e.t,t)};li.appendChild(t)}
+L.appendChild(li)});
+document.getElementById("round").textContent=Math.min(S.round,3);
+var w=document.getElementById("week");w.innerHTML="";
+var names=["вс","пн","вт","ср","чт","пт","сб"];
+for(var k=6;k>=0;k--){var d=new Date();d.setDate(d.getDate()-k);
+var key=d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2);
+var el=document.createElement("div");el.className="day"+(S.log[key]?" on":"")+(k===0?" today":"");
+el.innerHTML='<span class="dot"></span><span>'+names[d.getDay()]+'</span>';w.appendChild(el)}}
+function toggle(i){
+S.done[i]=S.done[i]?0:1;
+var msg=document.getElementById("msg");msg.textContent="";
+if(S.done.every(Boolean)){
+if(S.round<3){S.round++;S.done=[0,0,0,0,0];msg.textContent="Круг закончен. Минута отдыха, потом следующий."}
+else{S.log[today()]=1;S.round=3;msg.textContent="Тренировка сделана. Отлично!"}}
+save();render()}
+function timer(sec,btn){
+if(tm){clearInterval(tm);tm=null;btn.textContent="▶ "+sec+" с";return}
+var left=sec;btn.textContent=left+" с";
+tm=setInterval(function(){left--;btn.textContent=left+" с";
+if(left<=0){clearInterval(tm);tm=null;btn.textContent="▶ "+sec+" с";try{navigator.vibrate&&navigator.vibrate(200)}catch(e){}}},1000)}
+document.getElementById("reset").onclick=function(){S.round=1;S.done=[0,0,0,0,0];document.getElementById("msg").textContent="";save();render()};
+load();render();
+</script>
+</body>
+</html>
